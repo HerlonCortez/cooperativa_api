@@ -25,7 +25,13 @@ A organização em `controller` / `domain` / `infrastructure` já comunica a int
 
 ## Resumo executivo
 
-O núcleo do domínio está compreensível e várias proteções importantes já existem no banco. Os maiores ganhos de evolução estão em: (1) garantir elegibilidade no caso de uso de voto, não só no SDUI; (2) alinhar o contrato do body SDUI com o DTO de voto; (3) tratar conflitos de persistência e status HTTP de forma previsível para o cliente; (4) reduzir exposição de CPF em logs; (5) aprofundar testes de regras negativas e comportamento sob concorrência.
+O núcleo do domínio está compreensível e várias proteções importantes já existem no banco. 
+Os maiores ganhos de evolução estão em: 
+(1) garantir elegibilidade no caso de uso de voto, não só no SDUI; 
+(2) alinhar o contrato do body SDUI com o DTO de voto; 
+(3) tratar conflitos de persistência e status HTTP de forma previsível para o cliente; 
+(4) reduzir exposição de CPF em logs; 
+(5) aprofundar testes de regras negativas e comportamento sob concorrência.
 
 Nada disso exige reescrever a aplicação ou introduzir infraestrutura distribuída.
 
