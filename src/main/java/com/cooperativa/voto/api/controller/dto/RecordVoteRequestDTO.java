@@ -10,15 +10,15 @@ public record RecordVoteRequestDTO(
         @NotNull(message = "O ID da pauta é obrigatório")
         Long agendaId,
 
-        @JsonProperty("textFieldId")
+        @JsonProperty("cpf")
         @NotBlank(message = "O CPF do associado é obrigatório")
-        String textFieldId,
+        String cpf,
 
         @JsonProperty("vote")
         @NotNull(message = "A opção de voto é obrigatória")
         OptionVoteEnum vote
 ) {
     public String getCpf() {
-        return textFieldId;
+        return cpf;
     }
 }

@@ -22,7 +22,6 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class VotingUIControllerImpl implements VotingUIController {
     private final AgendaService agendaService;
-    private final CpfValidationService cpfValidationService;
 
     @Value("${app.sdui.base-url}")
     private String baseUrl;
@@ -33,7 +32,7 @@ public class VotingUIControllerImpl implements VotingUIController {
 
         var itens = List.of(
                 ItemFormDTO.textInformation("Pauta" + agenda.getTitulo()),
-                ItemFormDTO.inputText("textFieldId", "Informe o seu CPF para continuar")
+                ItemFormDTO.inputText("cpf", "Informe o seu CPF para continuar")
         );
 
         var nextButton = new ComponentDTO(
@@ -60,7 +59,6 @@ public class VotingUIControllerImpl implements VotingUIController {
 
     @Override
     public ResponseEntity<ScreenSelectionResponse> getScreenSelecion(@RequestBody @Valid NextSelectionRequestDTO request) {
-        cpfValidationService.validateMemberIsEligibleToVote(request.getCpf());
         var agenda = agendaService.getAgendaId(request.agendaId());
         String urlRecordVote = baseUrl + "/v1/votos";
 

@@ -27,6 +27,8 @@ public class VoteServiceImpl implements VoteService {
     public synchronized void castVote(Long agendaId, String cpf, OptionVoteEnum option){
         log.info("Iniciando o registro do voto de um associado");
 
+        cpfValidationService.validateMemberIsEligibleToVote(cpf);
+
         log.info("Buscando uma sessão por id da pauta");
         var session = votingSessionService.getAgendaId(agendaId);
 

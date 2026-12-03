@@ -8,12 +8,12 @@ public record NextSelectionRequestDTO(
         @NotNull(message = "O ID da pauta é obrigatório")
         Long agendaId,
 
-        @JsonProperty("textFieldId")
+        @JsonProperty("cpf")
         @NotBlank(message = "O CPF do associado é obrigatório")
-        String textFieldId
+        String cpf
 
 ) {
     public String getCpf() {
-        return textFieldId;
+        return cpf;
     }
 }
